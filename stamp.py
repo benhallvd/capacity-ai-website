@@ -13,7 +13,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).parent
-STAMPED = ("site.css", "site.js", "tokens.css", "home-next.css", "home-next.js", "hiring.js", "ascii.js", "design-system.css", "design-system.js", "design-system/character.js")
+STAMPED = ("site.css", "site.js", "tokens.css", "home-next.css", "home-next.js", "hiring.js", "ascii.js", "design-system.css", "design-system.js", "design-system/character.js", "light.js")
 
 REF = re.compile(r'((?:href|src)="(?:\.\./)?)([A-Za-z0-9_.\-]+\.(?:css|js))(\?v=[0-9a-f]+)?(")')
 

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Character | Capacity</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&family=Mona+Sans:wdth,wght@125,600..800&family=Geist+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../tokens.css?v=93ec01cb45" />
+<style>
+  :root { --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px 96px; }
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 0; font-family: var(--font-mono); font-size: 12px;
+    text-transform: uppercase; letter-spacing: .06em; color: var(--muted-foreground);
+  }
+  .top a { color: inherit; text-decoration: none; }
+  .top a:hover { color: var(--foreground); }
+
+  .tag {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted-foreground);
+  }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); position: relative; overflow: hidden; }
+  .critter { cursor: pointer; will-change: transform; }
+  .critter svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* Stage */
+  .stage { height: min(68vh, 640px); min-height: 420px; display: grid; place-items: center; cursor: crosshair; }
+  .stage .critter { width: min(36%, 420px); }
+  .stage .tag { position: absolute; top: 16px; left: 18px; }
+  .stage .hint { top: auto; bottom: 16px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 28px; padding: 18px 0 0; }
+  .ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 3px; gap: 2px; }
+  .seg button {
+    font: 500 13px/1 var(--font-sans); letter-spacing: var(--tracking-body);
+    color: var(--muted-foreground); background: none; border: 0; border-radius: 5px;
+    padding: 8px 11px; cursor: pointer;
+  }
+  .seg button:hover { color: var(--foreground); }
+  .seg button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
+
+  section { margin-top: 56px; }
+  section > .tag { display: block; margin-bottom: 14px; }
+
+  /* Grids */
+  .lineup { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .lineup--3 { grid-template-columns: repeat(3, 1fr); }
+  .lineup .card { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  .lineup .critter { width: 60%; }
+  .lineup .critter[data-roam] { width: 42%; }
+  .lineup .card.wide { grid-column: span 2; aspect-ratio: auto; }
+  .lineup .card.wide .critter { width: 29%; }
+  .lineup .card.full { grid-column: 1 / -1; aspect-ratio: auto; height: 300px; }
+  .lineup .card.full .critter { width: 200px; }
+  .lineup .tag { position: absolute; top: 14px; left: 16px; }
+
+  .sizes { display: flex; align-items: flex-end; gap: 40px; padding: 36px 32px; flex-wrap: wrap; }
+  .sizes figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+
+  /* Army */
+  .crowd { aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: #eef2fb; }
+  .crowd svg.field { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .crowd::after { content: ''; position: absolute; inset: 0; background-image: var(--grain); background-size: 320px; mix-blend-mode: soft-light; opacity: .55; pointer-events: none; }
+  .crowd .critter { position: absolute; left: 50%; bottom: -3%; width: 21%; transform: translateX(-50%); }
+
+  /* In use */
+  .use { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+
+  .chat { background: #0a0a0a; border-color: #262626; color: #f5f5f5; min-height: 520px; padding: 22px; display: flex; flex-direction: column; }
+  .chat .tag { color: #8f8f8f; }
+  .chat__log { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 24px 0 18px; }
+  .m-you { align-self: flex-end; max-width: 82%; background: #1c1c1c; border-radius: 20px; padding: 10px 16px; font-size: 15px; line-height: 1.5; opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .m-you.is-in { opacity: 1; transform: none; }
+  /* A reply turn: the character small at its start, then the sources it used, then the answer. */
+  .turn { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 20px; align-items: start; font-size: 15px; line-height: 1.6; }
+  .turn .av { position: relative; height: 24px; }
+  .turn .av .critter { width: 36px; margin: -1px 0 0 -3px; }
+  .turn .out > * { margin: 0; }
+  .turn .out > * + * { margin-top: 12px; }
+  .turn b { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .steps { display: grid; gap: 9px; font-size: 13.5px; line-height: 1.35; color: #8f8f8f; }
+  .step { display: flex; align-items: center; gap: 10px; }
+  .step b { color: #f5f5f5; font-weight: 500; }
+  .tl { width: 22px; height: 22px; border-radius: 7px; background: #fff; display: grid; place-items: center; flex: none; }
+  .tl img { width: 14px; height: 14px; display: block; }
+  .spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #333; border-top-color: #3b79f9; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ok { width: 14px; height: 14px; color: #8f8f8f; }
+  .used { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; color: #8f8f8f; }
+  .used .tl { box-shadow: 0 0 0 2px #0a0a0a; }
+  .used .tl + .tl { margin-left: -16px; }
+  .composer { border: 1px solid #262626; background: #151515; border-radius: 24px; padding: 14px 12px 10px 18px; display: grid; gap: 12px; }
+  .composer .text { color: #8f8f8f; font-size: 15px; line-height: 24px; }
+  .composer .bar { display: flex; align-items: center; justify-content: space-between; margin-left: -6px; }
+  .cbtn, .send { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
+  .cbtn { border: 1px solid #262626; color: #f5f5f5; }
+  .send { background: #2a2a2a; color: #6b6b6b; }
+  .cbtn svg, .send svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .pillow-card { min-height: 520px; display: grid; place-items: center; background: #ecebe8; border-color: #e0dfdb; }
+  .pillow-card .tag { position: absolute; top: 16px; left: 18px; }
+  .pillow-card .critter { width: 76%; }
+
+  @media (max-width: 960px) {
+    .lineup, .lineup--3 { grid-template-columns: repeat(2, 1fr); }
+    .use { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px 72px; }
+    .stage .critter { width: 56%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a href="/design-system">Capacity design system</a>
+    <span>Character</span>
+  </div>
+
+  <div class="card stage">
+    <span class="tag" id="stage-tag">Idle</span>
+    <div class="critter" data-critter data-state="idle" data-main data-roam></div>
+    <span class="tag hint">Click the stage to send it there, click it to poke</span>
+  </div>
+
+  <div class="controls">
+    <div class="ctl"><span class="tag">State</span>
+      <div class="seg" data-ctl="state">
+        <button data-v="idle" aria-pressed="true">Idle</button>
+        <button data-v="walk">Walk</button>
+        <button data-v="listening">Listening</button>
+        <button data-v="thinking">Thinking</button>
+        <button data-v="answer">Found it</button>
+        <button data-v="wave">Wave</button>
+        <button data-v="spin">Spin</button>
+        <button data-v="sad">Sad</button>
+        <button data-v="sleep">Asleep</button>
+      </div>
+    </div>
+    <div class="ctl"><span class="tag">Hospitality</span>
+      <div class="seg" data-ctl="state">
+        <button data-v="shake">Bartender</button>
+        <button data-v="decks">DJ</button>
+        <button data-v="dj">Music</button>
+        <button data-v="door">Door</button>
+      </div>
+    </div>
+    <div class="ctl"><span class="tag">Moments</span>
+      <div class="seg" data-ctl="state">
+        <button data-v="launch">Launch</button>
+        <button data-v="celebrate">Celebrate</button>
+        <button data-v="announce">Announce</button>
+        <button data-v="shrug">Shrug</button>
+        <button data-v="peek">Peek</button>
+        <button data-v="follow">Follow</button>
+      </div>
+    </div>
+    <div class="ctl"><span class="tag">Intelligence</span>
+      <div class="seg" data-ctl="state">
+        <button data-v="ponder">Monocle</button>
+        <button data-v="scroll">Scroll</button>
+        <button data-v="lab">Lab</button>
+        <button data-v="idea">Idea</button>
+        <button data-v="search">Search</button>
+        <button data-v="report">Report</button>
+        <button data-v="deliver">Sent</button>
+        <button data-v="popup">Pop up</button>
+      </div>
+    </div>
+    <div class="ctl"><span class="tag">Fill</span>
+      <div class="seg" data-ctl="fill">
+        <button data-v="blue" aria-pressed="true">Blue</button>
+        <button data-v="light">Light</button>
+        <button data-v="black">Black</button>
+      </div>
+    </div>
+    <div class="ctl"><span class="tag">Corners</span>
+      <div class="seg" data-ctl="corners">
+        <button data-v="soft" aria-pressed="true">Soft</button>
+        <button data-v="sharp">Sharp</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <span class="tag">States</span>
+    <div class="lineup lineup--3">
+      <div class="card"><span class="tag">Idle</span><div class="critter" data-critter data-state="idle"></div></div>
+      <div class="card"><span class="tag">Walk</span><div class="critter" data-critter data-state="walk" data-roam></div></div>
+      <div class="card"><span class="tag">Listening</span><div class="critter" data-critter data-state="listening"></div></div>
+      <div class="card"><span class="tag">Thinking</span><div class="critter" data-critter data-state="thinking"></div></div>
+      <div class="card"><span class="tag">Found it</span><div class="critter" data-critter data-state="answer"></div></div>
+      <div class="card"><span class="tag">Wave</span><div class="critter" data-critter data-state="wave"></div></div>
+      <div class="card"><span class="tag">Spin</span><div class="critter" data-critter data-state="spin"></div></div>
+      <div class="card"><span class="tag">Sad</span><div class="critter" data-critter data-state="sad"></div></div>
+      <div class="card"><span class="tag">Asleep</span><div class="critter" data-critter data-state="sleep"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Hospitality</span>
+    <div class="lineup">
+      <div class="card"><span class="tag">Bartender</span><div class="critter" data-critter data-state="shake"></div></div>
+      <div class="card"><span class="tag">DJ</span><div class="critter" data-critter data-state="decks"></div></div>
+      <div class="card"><span class="tag">Music</span><div class="critter" data-critter data-state="dj"></div></div>
+      <div class="card"><span class="tag">Door</span><div class="critter" data-critter data-state="door"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Intelligence</span>
+    <div class="lineup">
+      <div class="card"><span class="tag">Monocle</span><div class="critter" data-critter data-state="ponder"></div></div>
+      <div class="card"><span class="tag">Scroll</span><div class="critter" data-critter data-state="scroll"></div></div>
+      <div class="card"><span class="tag">Lab</span><div class="critter" data-critter data-state="lab"></div></div>
+      <div class="card"><span class="tag">Idea</span><div class="critter" data-critter data-state="idea"></div></div>
+      <div class="card"><span class="tag">Search</span><div class="critter" data-critter data-state="search"></div></div>
+      <div class="card"><span class="tag">Report</span><div class="critter" data-critter data-state="report"></div></div>
+      <div class="card"><span class="tag">Sent</span><div class="critter" data-critter data-state="deliver"></div></div>
+      <div class="card"><span class="tag">Pop up</span><div class="critter" data-critter data-state="popup"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Moments</span>
+    <div class="lineup lineup--3">
+      <div class="card wide"><span class="tag">Launch</span><div class="critter" data-critter data-state="launch"></div></div>
+      <div class="card"><span class="tag">Celebrate</span><div class="critter" data-critter data-state="celebrate"></div></div>
+      <div class="card"><span class="tag">Announce</span><div class="critter" data-critter data-state="announce"></div></div>
+      <div class="card"><span class="tag">Shrug</span><div class="critter" data-critter data-state="shrug"></div></div>
+      <div class="card"><span class="tag">Peek</span><div class="critter" data-critter data-state="peek"></div></div>
+      <div class="card full"><span class="tag">Follow</span><div class="critter" data-critter data-state="follow" data-roam></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Army</span>
+    <div class="crowd" id="crowd">
+      <svg class="field" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="critter" data-critter data-state="wave"></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Sizes</span>
+    <div class="card sizes">
+      <figure><div class="critter" data-critter data-state="idle" style="width:240px"></div><span class="tag">240</span></figure>
+      <figure><div class="critter" data-critter data-state="idle" style="width:120px"></div><span class="tag">120</span></figure>
+      <figure><div class="critter" data-critter data-state="idle" style="width:64px"></div><span class="tag">64</span></figure>
+      <figure><div class="critter" data-critter data-state="idle" style="width:40px"></div><span class="tag">40</span></figure>
+      <figure><div class="critter" data-critter data-state="idle" style="width:24px"></div><span class="tag">24</span></figure>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">In use</span>
+    <div class="use">
+      <div class="card chat">
+        <span class="tag">Capacity Intelligence</span>
+        <div class="chat__log">
+          <div class="m-you" id="q">How did Saturday go at Labyrinth?</div>
+          <div class="turn"><div class="av"><div class="critter" data-critter data-state="idle" id="ai-critter"></div></div><div class="out" id="ai-out"></div></div>
+        </div>
+        <div class="composer"><span class="text">Ask about your venue</span><div class="bar">
+          <span class="cbtn" title="Upload"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+          <span class="send"><svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span>
+        </div></div>
+      </div>
+
+      <div class="card pillow-card">
+        <span class="tag">Pillow</span>
+        <div class="critter" data-critter data-state="sleep" data-plush id="pillow-critter"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="character.js?v=5039cdb06e"></script>
+<script>
+(() => {
+  const { critters, settings } = window.CC;
+  const main = critters.find((c) => c.el.hasAttribute('data-main'));
+
+  // Controls
+  const labels = {};
+  document.querySelectorAll('[data-ctl="state"] button').forEach((b) => { labels[b.dataset.v] = b.textContent; });
+  document.querySelectorAll('[data-ctl]').forEach((seg) => {
+    seg.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const k = seg.dataset.ctl, v = b.dataset.v;
+      document.querySelectorAll(`[data-ctl="${k}"] button`).forEach((x) => x.setAttribute('aria-pressed', x === b));
+      if (k === 'state') { main.setState(v); document.getElementById('stage-tag').textContent = labels[v]; }
+      else { settings[k] = v; window.CC.applyLook(); }
+    });
+  });
+
+  document.querySelector('.stage').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    main.walkTo(e.clientX - (r.left + r.width / 2)); main.roamAt = main.t + 6;
+  });
+
+  window.CC.army(document.getElementById('crowd'));
+
+  // Intelligence chat loop: listens, checks its sources one by one, then answers.
+  const ai = critters.find((c) => c.el.id === 'ai-critter');
+  const q = document.getElementById('q'), out = document.getElementById('ai-out');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const tile = (logo) => `<span class="tl"><img src="../assets/brands/${logo}.svg" alt=""></span>`;
+  const tick = '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  const SRC = [['square', 'Checking', 'Checked', 'Square', 'bar takings'], ['skiddle', 'Checking', 'Checked', 'Skiddle', 'ticket sales']];
+  (async function loop() {
+    for (;;) {
+      q.classList.remove('is-in'); out.innerHTML = ''; ai.setState('idle');
+      await wait(900);
+      ai.setState('listening'); q.classList.add('is-in');
+      await wait(1300);
+      ai.setState('thinking');
+      out.innerHTML = '<div class="steps"></div>';
+      const box = out.firstElementChild;
+      for (const [logo, run, done, what, detail] of SRC) {
+        box.insertAdjacentHTML('beforeend', `<div class="step">${tile(logo)}<span>${run} <b>${what}</b> · ${detail}</span><span class="spin"></span></div>`);
+        await wait(1200);
+        box.lastElementChild.outerHTML = `<div class="step">${tile(logo)}<span>${done} <b>${what}</b> · ${detail}</span>${tick}</div>`;
+      }
+      await wait(400);
+      out.innerHTML = `<div class="used">${SRC.map((s) => tile(s[0])).join('')}<span style="margin-left:6px">Used 2 sources</span></div>
+        <p>Strong night. <b>1,184</b> through the door, <b>212</b> more than last Saturday. Spend per head was <b>£18.40</b>, and most of the extra came from Thursday's WhatsApp send.</p>`;
+      ai.setState('idle'); ai.hopStart = ai.t; ai.happyUntil = ai.t + 1;
+      await wait(6000);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

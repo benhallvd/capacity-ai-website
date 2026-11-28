@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Character mockups | Capacity</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&family=Geist+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../tokens.css?v=93ec01cb45" />
+<style>
+  :root {
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* Product UI, dark */
+    --u-bg: #0a0a0a; --u-card: #151515; --u-raise: #1c1c1c; --u-line: #262626;
+    --u-text: #f5f5f5; --u-mute: #8f8f8f; --u-blue: #1b63f8; --u-blue-text: #3b79f9;
+    --c1: #4d7bf3; --c2: #12a3bd; --c3: #9b7cf5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); letter-spacing: var(--tracking-body); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 96px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted-foreground); }
+  .top a { color: inherit; text-decoration: none; }
+  .tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); }
+  section { margin-top: 56px; }
+  section:first-of-type { margin-top: 8px; }
+  section > .tag { display: block; margin-bottom: 14px; }
+  .critter { will-change: transform; }
+  .critter svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); position: relative; overflow: hidden; }
+  .card > .tag { position: absolute; top: 14px; left: 16px; z-index: 3; }
+  i.ic { display: inline-block; width: 16px; height: 16px; flex: none; }
+  i.ic svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .wa { display: inline-block; width: 15px; height: 15px; background: var(--u-blue); -webkit-mask: url(../assets/brands/whatsapp.svg) center / contain no-repeat; mask: url(../assets/brands/whatsapp.svg) center / contain no-repeat; vertical-align: -2px; }
+
+  /* ---------- Chat app ---------- */
+  .app { background: var(--u-bg); color: var(--u-text); border: 1px solid var(--u-line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; font-size: 14px; position: relative; }
+  .app__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--u-line); }
+  .app__title { font-weight: 600; font-size: 15px; }
+  .venue { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--u-mute); border: 1px solid var(--u-line); border-radius: 999px; padding: 5px 10px; }
+  .venue b { width: 7px; height: 7px; border-radius: 50%; background: var(--c2); }
+  .thread { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding: 24px 24px 10px; overflow: hidden; width: 100%; max-width: 760px; margin: 0 auto; }
+  .m-you { align-self: flex-end; max-width: 80%; background: var(--u-raise); border-radius: 20px; padding: 10px 16px; font-size: 15px; line-height: 1.5; }
+  /* A reply turn: the character small at its start, like an avatar, then what it did and what it says. */
+  .turn { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 20px; align-items: start; font-size: 15px; line-height: 1.6; }
+  .turn .av { position: relative; height: 24px; }
+  .turn .av .critter { width: 36px; margin: -1px 0 0 -3px; }
+  .turn .out > * { margin: 0; }
+  .turn .out > * + * { margin-top: 12px; }
+  .turn b, .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  /* Tool and integration calls, live: a tile per source, a spinner while running. */
+  .steps { display: grid; gap: 9px; font-size: 13.5px; line-height: 1.35; color: var(--u-mute); }
+  .step { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .step .tx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .step .tx b { color: var(--u-text); font-weight: 500; }
+  .step i.ic.ok { width: 14px; height: 14px; color: var(--u-mute); }
+  .tl { width: 22px; height: 22px; border-radius: 7px; background: #fff; display: grid; place-items: center; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
+  .tl img { width: 14px; height: 14px; display: block; }
+  .tl .wa { width: 14px; height: 14px; display: block; }
+  .tl.cap { background: var(--u-raise); color: var(--u-text); box-shadow: 0 0 0 1px var(--u-line); }
+  .tl.cap i.ic { width: 13px; height: 13px; }
+  .spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #333; border-top-color: var(--u-blue-text); animation: spin .8s linear infinite; flex: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .shim { background: linear-gradient(90deg, var(--u-mute) 0%, var(--u-mute) 40%, #f0f0f0 50%, var(--u-mute) 60%, var(--u-mute) 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 2.2s linear infinite; }
+  .shim b { color: transparent !important; }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+  .used { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--u-mute); }
+  .used .stack { display: inline-flex; }
+  .used .stack .tl { box-shadow: 0 0 0 2px var(--u-bg); }
+  .used .stack .tl + .tl { margin-left: -6px; }
+  .used i.ic { width: 14px; height: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--u-line); border-radius: 999px; padding: 7px 12px; font: 500 13px/1 var(--font-sans); color: var(--u-text); background: transparent; letter-spacing: var(--tracking-body); }
+  .btn { border: 0; border-radius: 8px; padding: 9px 14px; font: 600 13px/1 var(--font-sans); letter-spacing: var(--tracking-body); background: var(--u-raise); color: var(--u-text); border: 1px solid var(--u-line); }
+  .btn--blue { background: var(--u-blue); border-color: var(--u-blue); color: #fff; }
+  .row { display: flex; gap: 8px; }
+  .dcard { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 10px; padding: 14px; min-width: 260px; }
+  .dcard__k { font-size: 12px; color: var(--u-mute); }
+  .dcard__v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0 10px; letter-spacing: -0.02em; }
+  .dcard__v small { font-size: 12.5px; font-weight: 500; color: var(--c2); margin-left: 6px; letter-spacing: 0; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 64px; }
+  .bars span { flex: 1; background: var(--c1); border-radius: 3px 3px 0 0; }
+  .bars span.dim { background: #2a3a66; }
+  .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--u-mute); margin-top: 6px; }
+  .ab { display: grid; grid-template-columns: 22px 1fr 44px; align-items: center; gap: 8px; font-size: 13px; margin-top: 8px; }
+  .ab i { font-style: normal; font-weight: 600; color: var(--u-mute); }
+  .ab .track { height: 8px; background: var(--u-raise); border-radius: 4px; overflow: hidden; }
+  .ab .track span { display: block; height: 100%; border-radius: 4px; }
+  .ab .num { text-align: right; }
+  .sent { display: flex; gap: 18px; font-size: 13px; color: var(--u-mute); }
+  .sent b { display: block; color: var(--u-text); font-size: 18px; }
+  /* Composer: the message, then upload on the left and send on the right. Nothing else. */
+  .composer-wrap { padding: 6px 24px 22px; width: 100%; max-width: 760px; margin: 0 auto; }
+  .composer { border: 1px solid var(--u-line); background: var(--u-card); border-radius: 24px; padding: 14px 12px 10px 18px; display: grid; gap: 12px; }
+  .composer .text { color: var(--u-mute); white-space: nowrap; overflow: hidden; font-size: 15px; line-height: 24px; }
+  .composer .text.typed { color: var(--u-text); }
+  .composer .text .caret { display: inline-block; width: 1.5px; height: 1.05em; background: var(--u-text); vertical-align: -2px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .composer .bar { display: flex; align-items: center; justify-content: space-between; margin-left: -6px; }
+  .cbtn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--u-line); color: var(--u-text); display: grid; place-items: center; }
+  .cbtn i.ic { width: 17px; height: 17px; }
+  .send { width: 34px; height: 34px; border-radius: 50%; background: #2a2a2a; color: #6b6b6b; display: grid; place-items: center; flex: none; transition: background .2s var(--ease), color .2s var(--ease); }
+  .send.on { background: var(--u-blue); color: #fff; }
+  .send i.ic { width: 16px; height: 16px; }
+  .in { animation: rise .45s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+  .hero-app { display: grid; grid-template-columns: 250px 1fr; height: 680px; }
+  .side { border-right: 1px solid var(--u-line); padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .side .new { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--u-line); border-radius: 8px; font-weight: 600; margin-bottom: 12px; }
+  .side .lbl { font-size: 11.5px; color: var(--u-mute); margin: 8px 10px 4px; }
+  .side .it { padding: 8px 10px; border-radius: 8px; color: var(--u-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
+  .side .it.on { background: var(--u-raise); color: var(--u-text); }
+  .hero-app .main { display: flex; flex-direction: column; min-width: 0; }
+  .hero-app .thread { padding-bottom: 18px; }
+
+  .cases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .cases .app { height: 460px; }
+  .cases .app__head { padding: 12px 14px; }
+  .cases .thread { padding: 16px 14px 8px; gap: 16px; }
+  .cases .m-you { font-size: 13.5px; padding: 8px 13px; max-width: 88%; }
+  .cases .turn { font-size: 13.5px; line-height: 1.55; grid-template-columns: 26px minmax(0, 1fr); gap: 16px; }
+  .cases .turn .av .critter { width: 32px; }
+  .cases .turn .out > * + * { margin-top: 10px; }
+  .cases .steps { font-size: 12.5px; gap: 7px; }
+  .cases .used { font-size: 12.5px; }
+  .cases .composer-wrap { padding: 6px 12px 12px; }
+  .cases .composer { border-radius: 20px; padding: 11px 10px 8px 14px; gap: 8px; }
+  .cases .composer .text { font-size: 13.5px; }
+  .cases .cbtn, .cases .send { width: 30px; height: 30px; }
+  .cases .dcard { min-width: 0; padding: 12px; }
+  .case-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--u-mute); }
+
+  /* ---------- Widget ---------- */
+  .dash { display: grid; grid-template-columns: 210px 1fr; height: 620px; }
+  .dash .side .it { display: flex; align-items: center; gap: 10px; }
+  .dash .side .it i.ic { width: 16px; height: 16px; }
+  .dash__main { padding: 22px 26px; display: flex; flex-direction: column; gap: 16px; }
+  .dash__h { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .dash__sub { color: var(--u-mute); font-size: 13px; margin-top: 2px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kpi { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 10px; padding: 14px 16px; }
+  .kpi .dcard__v { margin-bottom: 0; }
+  .chart { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 10px; padding: 16px; flex: 1; display: flex; flex-direction: column; }
+  .chart .bars { flex: 1; height: auto; gap: 10px; }
+  .fab { position: absolute; right: 26px; bottom: 26px; width: 64px; height: 64px; border-radius: 50%; background: #fff; overflow: hidden; cursor: pointer; z-index: 5; isolation: isolate; }
+  .fab .critter { position: absolute; width: 74px; left: 7px; bottom: -12px; }
+  .fab__dot { position: absolute; right: 26px; bottom: 76px; width: 14px; height: 14px; border-radius: 50%; background: var(--u-blue); border: 2px solid var(--u-bg); z-index: 6; pointer-events: none; }
+  .fab-panel { position: absolute; right: 26px; bottom: 102px; width: 360px; height: 430px; z-index: 6; box-shadow: 0 24px 60px rgba(0,0,0,.5); transform-origin: 100% 100%; transition: transform .35s var(--ease), opacity .25s var(--ease); }
+  .fab-panel[hidden] { display: flex; opacity: 0; transform: scale(.92) translateY(10px); pointer-events: none; }
+  .fab-zoo { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .fab-zoo .card { height: 300px; display: grid; place-items: center; background: #0a0a0a; border-color: #262626; }
+  .fab-zoo .card > .tag { color: #8f8f8f; }
+  .fab-zoo .fab { position: relative; right: auto; bottom: auto; }
+
+  /* ---------- Crowd ---------- */
+  .crowd { aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: #eef2fb; }
+  .crowd svg.field { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .crowd::after { content: ''; position: absolute; inset: 0; background-image: var(--grain); background-size: 320px; mix-blend-mode: soft-light; opacity: .55; pointer-events: none; }
+  .crowd .critter { position: absolute; left: 50%; bottom: -3%; width: 21%; transform: translateX(-50%); }
+
+  /* ---------- Merch ---------- */
+  .merch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .merch .card { aspect-ratio: 1; }
+  .merch .card > svg.obj { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .merch .card .critter { position: absolute; }
+  .m-sticker .critter { filter: drop-shadow(0 6px 10px rgba(0,0,0,.12)); }
+
+  @media (max-width: 1100px) { .cases { grid-template-columns: repeat(2, 1fr); } .merch, .fab-zoo { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px 72px; }
+    .hero-app { grid-template-columns: 1fr; } .hero-app .side, .dash .side { display: none; }
+    .dash { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr; }
+    .cases, .merch, .fab-zoo { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+<div class="wrap">
+  <div class="top"><a href="/design-system/character">Character</a><span>Mockups</span></div>
+
+  <section>
+    <span class="tag">Chat</span>
+    <div class="app hero-app" id="hero">
+      <aside class="side">
+        <div class="new"><i class="ic"><svg><use href="#i-plus"/></svg></i>New chat</div>
+        <div class="lbl">Today</div>
+        <div class="it on" id="hero-title-side">New chat</div>
+        <div class="it">Halloween pre-sales</div>
+        <div class="lbl">Last week</div>
+        <div class="it">October guests who haven't been back</div>
+        <div class="it">Friday vs Saturday bar spend</div>
+        <div class="it">Student night line-up</div>
+      </aside>
+      <div class="main">
+        <div class="app__head"><span class="app__title" id="hero-title">New chat</span><span class="venue"><b></b>Labyrinth Nightclub</span></div>
+        <div class="thread" id="hero-thread"></div>
+        <div hidden id="hero-stash"><div class="critter" data-critter data-state="popup" id="hero-critter"></div></div>
+        <div class="composer-wrap">
+          <div class="composer"><span class="text" id="hero-text">Ask about your venue</span><div class="bar"><span class="cbtn" title="Upload"><i class="ic"><svg><use href="#i-plus"/></svg></i></span><span class="send" id="hero-send"><i class="ic"><svg><use href="#i-arrow-up"/></svg></i></span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cases" id="cases"></div>
+  </section>
+
+  <section>
+    <span class="tag">Chat widget</span>
+    <div class="app dash" id="dash">
+      <aside class="side">
+        <div class="it on"><i class="ic"><svg><use href="#i-grid"/></svg></i>Overview</div>
+        <div class="it"><i class="ic"><svg><use href="#i-ticket"/></svg></i>Tickets</div>
+        <div class="it"><i class="ic"><svg><use href="#i-users"/></svg></i>Guests</div>
+        <div class="it"><i class="ic"><svg><use href="#i-inbox"/></svg></i>Inbox</div>
+        <div class="it"><i class="ic"><svg><use href="#i-megaphone"/></svg></i>Campaigns</div>
+        <div class="it"><i class="ic"><svg><use href="#i-chart"/></svg></i>Reports</div>
+      </aside>
+      <div class="dash__main">
+        <div><div class="dash__h">Tonight at Labyrinth</div><div class="dash__sub">Saturday 15 November · doors 10pm</div></div>
+        <div class="kpis">
+          <div class="kpi"><div class="dcard__k">Tickets sold</div><div class="dcard__v">842<small>+12% on last Sat</small></div></div>
+          <div class="kpi"><div class="dcard__k">Guest list</div><div class="dcard__v">214</div></div>
+          <div class="kpi"><div class="dcard__k">Expected through the door</div><div class="dcard__v">1,150</div></div>
+        </div>
+        <div class="chart"><div class="dcard__k">Tickets sold this week</div>
+          <div class="bars" style="margin-top:14px"><span style="height:22%"></span><span style="height:30%"></span><span style="height:26%"></span><span style="height:41%"></span><span style="height:68%"></span><span style="height:92%"></span><span class="dim" style="height:14%"></span></div>
+          <div class="axis"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        </div>
+      </div>
+      <div class="app fab-panel" id="fab-panel" hidden>
+        <div class="app__head"><span class="app__title">Intelligence</span><i class="ic" style="color:var(--u-mute)"><svg><use href="#i-x"/></svg></i></div>
+        <div class="thread"><div class="turn"><div class="av"><div class="critter" data-critter data-state="popup" id="panel-critter"></div></div><div class="out"><p>Evening. Tonight's tracking 12% up on last Saturday. Want anything checked before doors?</p><div class="chips"><span class="chip">Who's on the guest list?</span><span class="chip">Push the last 50 tickets</span></div></div></div></div>
+        <div class="composer-wrap"><div class="composer"><span class="text">Ask about tonight</span><div class="bar"><span class="cbtn" title="Upload"><i class="ic"><svg><use href="#i-plus"/></svg></i></span><span class="send"><i class="ic"><svg><use href="#i-arrow-up"/></svg></i></span></div></div></div>
+      </div>
+      <span class="fab__dot" id="fab-dot"></span>
+      <div class="fab" id="fab"><div class="critter" data-critter data-state="widget"></div></div>
+    </div>
+    <div class="fab-zoo">
+      <div class="card"><span class="tag">Hover it</span><div class="fab" style="width:160px;height:160px" data-zoo><div class="critter" data-critter data-state="widget" style="width:185px;left:17px;bottom:-30px"></div></div></div>
+      <div class="card"><span class="tag">64 px</span><div class="fab" data-zoo><div class="critter" data-critter data-state="widget"></div></div></div>
+      <div class="card"><span class="tag">48 px</span><div class="fab" style="width:48px;height:48px" data-zoo><div class="critter" data-critter data-state="widget" style="width:56px;left:5px;bottom:-9px"></div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Crowd</span>
+    <div class="crowd" id="crowd">
+      <svg class="field" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="critter" data-critter data-state="wave"></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Merch and outreach</span>
+    <div class="merch" id="merch"></div>
+  </section>
+</div>
+
+<script src="character.js?v=5039cdb06e"></script>
+<script>
+(() => {
+  const CC = window.CC;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const ic = (id) => `<i class="ic"><svg><use href="#${id}"/></svg></i>`;
+  const bars = (hs, dim = []) => `<div class="bars">${hs.map((h, i) => `<span${dim.includes(i) ? ' class="dim"' : ''} style="height:${h}%"></span>`).join('')}</div>`;
+
+  // ---------- Tools: what Intelligence reads and uses, shown live in the reply ----------
+  const TOOLS = {
+    door: { icon: 'i-ticket', run: 'Reading', done: 'Read', what: 'door scans', detail: 'Saturday' },
+    square: { logo: 'square', run: 'Checking', done: 'Checked', what: 'Square', detail: 'bar takings' },
+    tickets: { logo: 'eventbrite', run: 'Checking', done: 'Checked', what: 'Eventbrite', detail: 'ticket sales' },
+    guests: { icon: 'i-users', run: 'Searching', done: 'Searched', what: 'guests', detail: 'in October, not since' },
+    reviews: { logo: 'google-business', run: 'Reading', done: 'Read', what: 'Google reviews', detail: '412 from the last year' },
+    waTest: { logo: 'whatsapp', run: 'Testing', done: 'Tested', what: 'two openers', detail: 'on 10% of the list' },
+    waSend: { logo: 'whatsapp', run: 'Sending on', done: 'Sent on', what: 'WhatsApp', detail: '312 guests' },
+    bookings: { icon: 'i-ticket', run: 'Searching', done: 'Searched', what: 'bookings', detail: 'Monday 3 November' },
+  };
+  const tile = (t) => t.logo === 'whatsapp' ? `<span class="tl"><span class="wa"></span></span>`
+    : t.logo ? `<span class="tl"><img src="../assets/brands/${t.logo}.svg" alt=""></span>` : `<span class="tl cap">${ic(t.icon)}</span>`;
+  const step = (k, run) => { const t = TOOLS[k]; return `<div class="step">${tile(t)}<span class="tx${run ? ' shim' : ''}">${run ? t.run : t.done} <b>${t.what}</b> · ${t.detail}</span>${run ? '<span class="spin"></span>' : `<i class="ic ok"><svg><use href="#i-check"/></svg></i>`}</div>`; };
+  const steps = (list) => `<div class="steps">${list.map(([k, run]) => step(k, run)).join('')}</div>`;
+  const used = (keys) => `<div class="used"><span class="stack">${keys.map((k) => tile(TOOLS[k])).join('')}</span>Used ${keys.length} ${keys.length === 1 ? 'source' : 'sources'}${ic('i-chevron-right')}</div>`;
+  const you = (q) => `<div class="m-you">${q}</div>`;
+  const turn = (state, inner) => `<div class="turn"><div class="av">${state ? `<div class="critter" data-critter data-state="${state}"></div>` : ''}</div><div class="out">${inner}</div></div>`;
+
+  // ---------- Chat cases ----------
+  const doorCard = `<div class="dcard"><div class="dcard__k">Through the door, Saturday</div><div class="dcard__v">1,184<small>+212 on last week</small></div>${bars([18, 46, 88, 100, 72, 34, 12])}<div class="axis"><span>10pm</span><span>12am</span><span>2am</span><span>4am</span></div></div>`;
+  const greet = `<p>Morning. Ask me anything about Labyrinth: tickets, the bar, your guests.</p><div class="chips"><span class="chip">How did Saturday go?</span><span class="chip">Who hasn't been back since October?</span></div>`;
+  const answer = `<p>Strong night. Most of the extra came from Thursday's <span class="wa"></span> WhatsApp send.</p>${doorCard}`;
+  const idea = `<p>Idea: <b>312</b> guests came in October but not since. Want me to draft a <span class="wa"></span> WhatsApp inviting them back this Friday?</p><div class="row"><button class="btn btn--blue">Draft it</button><button class="btn">Not now</button></div>`;
+  const sent = `<p>Sent to <b>312</b> guests. I'll tell you who books.</p><div class="sent"><span><b class="num">309</b>Delivered</span><span><b class="num">241</b>Read</span><span><b class="num">38</b>Replied</span></div>`;
+  const CASES = [
+    { label: 'New chat', html: turn('popup', greet) },
+    { label: 'Thinking', html: you('How did Saturday go?') + turn('ponder', steps([['door'], ['square', 1]])) },
+    { label: 'Reading', html: you('What are people saying in our Google reviews?') + turn('scroll', steps([['reviews', 1]])) },
+    { label: 'Answer', html: you('How did Saturday go?') + turn('report', used(['door', 'square', 'tickets']) + answer) },
+    { label: 'Suggestion', html: turn('idea', used(['guests']) + idea) },
+    { label: 'Experimenting', html: turn('lab', steps([['waTest', 1]]) + `<div class="dcard"><div class="dcard__k">Replies so far</div><div class="ab"><i>A</i><div class="track"><span style="width:46%;background:var(--c1)"></span></div><span class="num">18%</span></div><div class="ab"><i>B</i><div class="track"><span style="width:62%;background:var(--c2)"></span></div><span class="num">24%</span></div></div>`) },
+    { label: 'Sent', html: you('Send B to everyone') + turn('deliver', steps([['waSend']]) + sent) },
+    { label: 'No results', html: you('How many bookings for Monday 3 November?') + turn('shrug', steps([['bookings']]) + `<p>I can't find any bookings for that Monday. Want me to check the weekend either side?</p><div class="chips"><span class="chip">Check the weekend</span><span class="chip">Show all November</span></div>`) },
+  ];
+  const composer = `<div class="composer-wrap"><div class="composer"><span class="text">Ask about your venue</span><div class="bar"><span class="cbtn" title="Upload">${ic('i-plus')}</span><span class="send">${ic('i-arrow-up')}</span></div></div></div>`;
+  const casesEl = document.getElementById('cases');
+  CASES.forEach((c) => {
+    const d = document.createElement('div');
+    d.className = 'app';
+    d.innerHTML = `<div class="app__head"><span class="case-label">${c.label}</span><span class="venue"><b></b>Labyrinth</span></div><div class="thread">${c.html}</div>${composer}`;
+    casesEl.appendChild(d);
+    CC.add(d.querySelector('[data-critter]'));
+  });
+
+  // ---------- Hero chat: plays the cases as one conversation ----------
+  // One character, always at the start of the newest reply, like an avatar.
+  const hero = CC.get(document.getElementById('hero-critter'));
+  const heroEl = hero.el, stash = document.getElementById('hero-stash');
+  const thread = document.getElementById('hero-thread'), text = document.getElementById('hero-text'), send = document.getElementById('hero-send');
+  const title = document.getElementById('hero-title'), side = document.getElementById('hero-title-side');
+  const add = (html) => { const w = document.createElement('div'); w.innerHTML = html; const n = w.firstElementChild; n.classList.add('in'); thread.appendChild(n); trim(); return n; };
+  const trim = () => { while (thread.scrollHeight > thread.clientHeight + 4 && thread.children.length > 1) thread.firstElementChild.remove(); };
+  const reply = () => { const n = add(turn('', '')); n.querySelector('.av').appendChild(heroEl); return n.querySelector('.out'); };
+  const put = (out, html) => { out.insertAdjacentHTML('beforeend', html); const n = out.lastElementChild; n.classList.add('in'); trim(); return n; };
+  // Runs tool calls one after another, then folds them into a one-line summary.
+  async function work(out, keys) {
+    const box = put(out, '<div class="steps"></div>');
+    for (const k of keys) {
+      box.insertAdjacentHTML('beforeend', step(k, true)); box.lastElementChild.classList.add('in'); trim();
+      await wait(1100);
+      box.lastElementChild.outerHTML = step(k, false);
+    }
+    await wait(500);
+    box.outerHTML = used(keys);
+  }
+  async function type(s) {
+    text.classList.add('typed'); send.classList.add('on');
+    for (let i = 1; i <= s.length; i++) { text.innerHTML = s.slice(0, i) + '<span class="caret"></span>'; await wait(28 + Math.random() * 40); }
+    await wait(350);
+    text.classList.remove('typed'); send.classList.remove('on'); text.textContent = 'Ask about your venue';
+    add(you(s));
+  }
+  (async function play() {
+    for (;;) {
+      stash.appendChild(heroEl); thread.innerHTML = ''; title.textContent = side.textContent = 'New chat';
+      hero.setState('popup');
+      let out = reply();
+      await wait(1400);
+      put(out, greet);
+      await wait(2800);
+      hero.setState('listening');
+      await type('How did Saturday go?');
+      title.textContent = side.textContent = 'Saturday recap';
+      hero.setState('ponder');
+      out = reply();
+      await work(out, ['door', 'square', 'tickets']);
+      hero.setState('report');
+      put(out, answer);
+      await wait(4200);
+      hero.setState('idea');
+      out = reply();
+      await work(out, ['guests']);
+      put(out, idea);
+      await wait(3800);
+      hero.setState('listening');
+      await type('Yes, send it');
+      hero.setState('deliver');
+      out = reply();
+      await work(out, ['waSend']);
+      put(out, sent);
+      await wait(3400);
+      hero.setState('idle');
+      await wait(2600);
+    }
+  })();
+
+  // ---------- Widget ----------
+  document.querySelectorAll('.fab').forEach((f) => {
+    const c = CC.get(f.querySelector('[data-critter]'));
+    f.addEventListener('pointerenter', () => { c.el.dataset.hover = '1'; });
+    f.addEventListener('pointerleave', () => { c.el.dataset.hover = '0'; });
+  });
+  const fab = document.getElementById('fab'), panel = document.getElementById('fab-panel'), dot = document.getElementById('fab-dot');
+  const pc = CC.get(document.getElementById('panel-critter'));
+  // Capture phase: the character inside would otherwise take the click as a poke.
+  fab.addEventListener('click', () => {
+    panel.hidden = !panel.hidden; dot.style.display = 'none';
+    if (!panel.hidden) pc.setState('popup');
+  }, true);
+
+  // ---------- Crowd ----------
+  CC.army(document.getElementById('crowd'));
+
+  // ---------- Merch and outreach: flat artwork on flat objects ----------
+  const MARK = 'M287.74,1196.66h470.67l-212.19,315.84h313.72l140.15-208.88,140.33,208.88h313.72l-212.19-315.84h470.32l-171.07-254h-298.7l149.08-222.18-157.13-232.97-234.35,348.92-234.35-348.92-157.13,232.97,149.26,222.18h-298.89l-171.25,254Z';
+  const mini = (x, y, s, fill, eye) => `<g transform="translate(${x} ${y}) scale(${s}) translate(-1000 -1000)"><path d="${MARK}" fill="${fill}" stroke="${fill}" stroke-width="46" stroke-linejoin="round"/><rect x="863" y="970" width="74" height="164" rx="37" fill="${eye}"/><rect x="1063" y="970" width="74" height="164" rx="37" fill="${eye}"/></g>`;
+  const crit = (state, style, extra = '') => `<div class="critter" data-critter data-state="${state}" style="${style}" ${extra}></div>`;
+  const MERCH = [
+    { label: 'Plush pillow', bg: '#ecebe8', body: crit('sleep', 'left:14%;top:22%;width:72%', 'data-plush') },
+    { label: 'Tote', bg: '#efeeea', body: `<svg class="obj" viewBox="0 0 400 400"><path d="M150 120 C150 40 250 40 250 120" fill="none" stroke="#d8cfbd" stroke-width="12"/><path d="M96 120H304L318 352H82Z" fill="#e4dccb"/><path d="M96 120H304" stroke="#d3c9b4" stroke-width="3"/></svg>` + crit('wave', 'left:31%;top:46%;width:38%') },
+    { label: 'Enamel pin', bg: '#f1f1f1', body: `<svg class="obj" viewBox="0 0 400 400"><rect x="110" y="70" width="180" height="260" rx="14" fill="#fff" stroke="#e2e2e2" stroke-width="2"/><rect x="185" y="88" width="30" height="10" rx="5" fill="#e6e6e6"/></svg>` + crit('answer', 'left:31%;top:36%;width:38%', 'data-outline="ink"') },
+    { label: 'Sticker sheet', bg: '#f3f3f3', cls: 'm-sticker', body: `<svg class="obj" viewBox="0 0 400 400"><rect x="54" y="40" width="292" height="320" rx="12" fill="#fff" stroke="#e6e6e6" stroke-width="2"/></svg>` + crit('wave', 'left:17%;top:15%;width:30%', 'data-outline="white"') + crit('ponder', 'left:52%;top:17%;width:30%', 'data-outline="white"') + crit('sleep', 'left:17%;top:52%;width:30%', 'data-outline="white"') + crit('idea', 'left:52%;top:55%;width:30%', 'data-outline="white"') },
+    { label: 'Beer mat', bg: '#2a2a2a', body: `<svg class="obj" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="#f3eee3"/><circle cx="200" cy="200" r="132" fill="none" stroke="#1b63f8" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/></svg>` + crit('shake', 'left:30%;top:33%;width:40%') },
+    { label: 'Wristband', bg: '#0a0a0a', body: `<svg class="obj" viewBox="0 0 400 400"><defs><pattern id="wb" width="64" height="44" patternUnits="userSpaceOnUse">${mini(32, 22, 0.024, '#fff', '#1b63f8')}</pattern></defs>
+        <path d="M40 230 C120 150 280 150 360 230 L360 268 C280 188 120 188 40 268Z" fill="#1b63f8"/><path d="M40 230 C120 150 280 150 360 230 L360 268 C280 188 120 188 40 268Z" fill="url(#wb)" opacity=".9"/>
+        <rect x="178" y="166" width="44" height="34" rx="6" fill="#0f0f0f" stroke="#3a3a3a" stroke-width="2"/></svg>` },
+    { label: 'Tee', bg: '#ecebe8', body: `<svg class="obj" viewBox="0 0 400 400"><path d="M140 64 L96 84 L44 146 L92 180 L118 154 L118 360 H282 L282 154 L308 180 L356 146 L304 84 L260 64 C246 92 154 92 140 64Z" fill="#141414"/><path d="M228 168H286V224H228Z" fill="#1c1c1c"/><path d="M228 168H286" stroke="#2c2c2c" stroke-width="3"/></svg>` + crit('peek', 'left:56.25%;top:28%;width:16%', 'data-noledge') },
+    { label: 'Outreach box', bg: '#e9e7e2', body: `<svg class="obj" viewBox="0 0 400 400"><path d="M70 96 L330 96 L346 230 L54 230Z" fill="#161616"/>${mini(200, 160, 0.07, '#232323', '#2b2b2b')}<rect x="50" y="232" width="300" height="20" fill="#202020"/></svg>` + crit('sleep', 'left:24%;top:46%;width:52%', 'data-plush') + `<svg class="obj" viewBox="0 0 400 400" style="pointer-events:none"><path d="M44 300 H356 L346 362 H54Z" fill="#111"/><path d="M44 300 H356" stroke="#2a2a2a" stroke-width="3"/><rect x="250" y="254" width="74" height="48" rx="4" fill="#fff" transform="rotate(-8 287 278)"/></svg>` },
+    { label: 'Postcard', bg: '#e6e6e6', body: `<div style="position:absolute;left:12%;top:20%;width:76%;height:60%;border-radius:6px;background:var(--light-day);overflow:hidden"><div style="position:absolute;inset:0;background-image:var(--grain);background-size:320px;mix-blend-mode:soft-light;opacity:.5"></div></div>` + crit('wave', 'left:34%;top:33%;width:32%', 'data-fill="black"') },
+  ];
+  const merch = document.getElementById('merch');
+  MERCH.forEach((m) => {
+    const d = document.createElement('div');
+    d.className = 'card ' + (m.cls || '');
+    d.style.background = m.bg;
+    if (['#2a2a2a', '#0a0a0a'].includes(m.bg)) d.style.borderColor = '#262626';
+    d.innerHTML = `<span class="tag" style="${['#2a2a2a', '#0a0a0a'].includes(m.bg) ? 'color:#8f8f8f' : ''}">${m.label}</span>` + m.body;
+    merch.appendChild(d);
+    d.querySelectorAll('[data-critter]').forEach((el) => CC.add(el));
+  });
+})();
+</script>
+</body>
+</html>

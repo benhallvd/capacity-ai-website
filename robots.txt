@@ -13,23 +13,30 @@ Disallow: /test-tickets
 # group replaces the * group for that crawler, so the rules are repeated.
 User-agent: GPTBot
 User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
 User-agent: ClaudeBot
-User-agent: Claude-User
 User-agent: Claude-SearchBot
 User-agent: Google-Extended
 User-agent: Applebot
 User-agent: Applebot-Extended
 User-agent: Bingbot
 User-agent: PerplexityBot
-User-agent: Perplexity-User
-User-agent: Mistralai-User
 User-agent: meta-externalagent
 User-agent: DuckAssistBot
 User-agent: Amazonbot
 Allow: /
 Disallow: /case-neon-rooms
 Disallow: /design-system
+Disallow: /test-tickets
+
+# Assistants fetching one page because a person asked them to. They may read
+# /design-system when someone shares the link. It stays out of every index:
+# it is noindex, out of the sitemap and linked from nowhere.
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
+User-agent: Mistralai-User
+Allow: /
+Disallow: /case-neon-rooms
 Disallow: /test-tickets
 
 Sitemap: https://www.getcapacity.co/sitemap.xml
