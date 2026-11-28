@@ -1110,3 +1110,4 @@ a.nx-proof:hover .nx-proof__go .ic { translate: 3px 0; }
 }
 .nx .nx-tick__row img[src$="bierkeller-logo.png"] { height: 40px; }
 @media (max-width: 760px) { .nx .nx-tick__row img[src$="bierkeller-logo.png"] { height: 34px; } }
+.nx-close__panel > .nx-close__light { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
