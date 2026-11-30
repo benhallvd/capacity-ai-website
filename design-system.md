@@ -144,6 +144,21 @@ grain.
 - The logo construction drawing (nine lines) is for the brand breakdown only. It
   is never artwork on a product or mockup.
 
+## ASCII
+
+The room read as characters: Geist Mono glyphs (` .:-=+*#%@`) in one blue, from
+navy `#163080` through Capacity Blue to pale `#d6e4ff`, on night.
+
+- Two sources: a slow field, or a real photo of a room or crowd. The site code
+  is `div[data-ascii]` in `site.js`; `tools/brand/ascii` renders stills and
+  loops from the same code.
+- On a screen it always moves: a crowd fills in from the floor up, then
+  breathes.
+- It sits behind a heading or a result, never behind body copy.
+- The mark in ASCII is shown moving only, never as a still. A still of the field
+  or a crowd is fine in print.
+- Matrix, in the light generator, is the same idea drawn as a glyph grid.
+
 ## Intelligence
 
 Capacity Intelligence is a character: the mark with eyes
@@ -285,6 +300,7 @@ Graphics are pieces of the real product, cropped tight.
 | App icons for the scanner | `cd tools/export && node scanner-icons.mjs` |
 | Logos, group chat icons, banners | `cd tools/export && node brand-kit.mjs [filter]` |
 | A still or loop of the light | `cd tools/brand/light && node render.mjs still\|video <look> <out> [w] [h]` |
+| ASCII still or loop | `cd tools/brand/ascii && node render.mjs still\|video <field\|crowd\|beams\|mark> <out>` |
 | A film | `cd tools/brand/light && node film.mjs <name> out/films/<name>.mp4` |
 | Social, email, WhatsApp, print pieces | `cd tools/brand/social && node render.mjs [view]` |
 | The web copy of this file | `python3 tools/brand/publish.py` |
@@ -317,6 +333,9 @@ Every image and film shown on the brand pages:
 - https://www.getcapacity.co/assets/brand/arm-marketing.jpg
 - https://www.getcapacity.co/assets/brand/arm-ops.jpg
 - https://www.getcapacity.co/assets/brand/arm-sales.jpg
+- https://www.getcapacity.co/assets/brand/ascii-beams.jpg
+- https://www.getcapacity.co/assets/brand/ascii-crowd.jpg
+- https://www.getcapacity.co/assets/brand/ascii-field.jpg
 - https://www.getcapacity.co/assets/brand/banner-linkedin-company.jpg
 - https://www.getcapacity.co/assets/brand/banner-linkedin-personal.jpg
 - https://www.getcapacity.co/assets/brand/card-back.jpg
@@ -332,6 +351,9 @@ Every image and film shown on the brand pages:
 - https://www.getcapacity.co/assets/brand/email-ios.jpg
 - https://www.getcapacity.co/assets/brand/email-report.jpg
 - https://www.getcapacity.co/assets/brand/email-signature.jpg
+- https://www.getcapacity.co/assets/brand/films/ascii-field.mp4
+- https://www.getcapacity.co/assets/brand/films/ascii-mark.jpg
+- https://www.getcapacity.co/assets/brand/films/ascii-mark.mp4
 - https://www.getcapacity.co/assets/brand/films/ident-bars.jpg
 - https://www.getcapacity.co/assets/brand/films/ident-bars.mp4
 - https://www.getcapacity.co/assets/brand/films/ident-data.jpg
