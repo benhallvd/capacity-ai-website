@@ -328,9 +328,9 @@ def faq(qas, lead="Questions.") -> str:
 
 def close(p: str, line: str) -> str:
     return f'''<section class="band on-dark cta-photo cta-photo--page" id="demo">
-  <img class="cta-photo__photo" data-ascii="soft" src="{p}assets/photo/room-mirror-ball.jpg" alt="" loading="lazy" />
   <div class="cta-photo__shade" aria-hidden="true"></div>
   <div class="wrap cta-photo__inner">
+    <canvas data-look="Ribbon" data-arm="home" data-change='{{"ly":-0.62,"lsize":0.75,"lang":4,"expo":0.95}}' aria-hidden="true"></canvas><i class="light-shade" aria-hidden="true"></i>
     <h2 class="cta-photo__title" data-r="wipe">Start with an audit.</h2>
     <p class="lede" data-r style="--rd:1">{line}</p>
     <a class="btn btn--primary btn--lg" href="{p}discovery" data-r style="--rd:2">Book an audit <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -399,7 +399,8 @@ def footer(p: str) -> str:
   </div>
 </footer>
 
-<script src="{p}ascii.js" defer></script>
+<script src="{p}design-system/lab-engine.js" defer></script>
+<script src="{p}light-site.js" defer></script>
 <script src="{p}site.js" defer></script>
 <script src="{p}home-next.js" defer></script>
 </body>
