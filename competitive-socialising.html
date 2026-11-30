@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&family=Mona+Sans:wdth,wght@125,600..800&display=swap" />
 <link rel="stylesheet" href="tokens.css?v=93ec01cb45" />
-<link rel="stylesheet" href="site.css?v=5bfd316a97" />
+<link rel="stylesheet" href="site.css?v=33e4be06ee" />
 <link rel="stylesheet" href="home-next.css?v=2b6fc030ec" />
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{
@@ -151,6 +151,7 @@
 </div>
 
 <section class="band cx-page on-dark pagehead pagehead--hero pagehead--tall pagehead--screen pagehead--obj" id="hero">
+  <canvas data-look="Fan" data-arm="home" data-themed data-change='{"gx":0,"gy":-2.2,"gcount":80,"lsize":1.3,"ly":-0.6,"expo":0.85,"pgamma":2.6}' aria-hidden="true"></canvas>
   <div class="cx-bg" aria-hidden="true"></div>
   <div class="wrap phero phero--obj">
     <div class="phero__copy">
@@ -164,7 +165,7 @@
     </div>
     <div class="phero__visual">
       <div class="phero__stage xc-stage room-stage" data-r aria-hidden="true">
-        <img class="nx-stage__ph" src="assets/photo/room-lanes.jpg" alt="" data-ascii="soft" />
+        <img class="nx-stage__ph" src="assets/photo/room-lanes.jpg" alt="" />
         <div class="tag" style="--x:30%;--y:30%;--d:1"><i></i><b>Wednesday 18:00</b><span>Lane 4 booked, party of 8</span></div>
         <div class="tag" style="--x:64%;--y:66%;--d:2"><i></i><b>Off-peak</b><span>18 of 24 sessions booked</span></div>
       </div>
@@ -511,9 +512,9 @@
 </section>
 
 <section class="band on-dark cta-photo cta-photo--page" id="demo">
-  <img class="cta-photo__photo" data-ascii="soft" src="assets/photo/bowling.jpg" alt="" loading="lazy" />
   <div class="cta-photo__shade" aria-hidden="true"></div>
   <div class="wrap cta-photo__inner">
+    <canvas data-look="Curtain" data-arm="home" data-change='{"ly":-0.95,"lsize":0.75,"lstretch":3,"lbase":0.03,"pgamma":1.9,"expo":0.9}' aria-hidden="true"></canvas><i class="light-shade" aria-hidden="true"></i>
     <h2 class="cta-photo__title" data-r="wipe">Start with an audit.</h2>
     <p class="lede" data-r style="--rd:1">It looks at how bookings come in across your week, then shows you where to start.</p>
     <a class="btn btn--primary btn--lg" href="discovery" data-r style="--rd:2">Book an audit <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -589,7 +590,8 @@
   </div>
 </footer>
 
-<script src="ascii.js?v=aa3255aca8" defer></script>
+<script src="design-system/lab-engine.js?v=e2e0d6fe8d" defer></script>
+<script src="light-site.js?v=1cad46913c" defer></script>
 <script src="site.js?v=d217c62915" defer></script>
 <script src="home-next.js?v=c6e7326b70" defer></script>
 </body>

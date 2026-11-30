@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&family=Mona+Sans:wdth,wght@125,600..800&display=swap" />
 <link rel="stylesheet" href="tokens.css?v=93ec01cb45" />
-<link rel="stylesheet" href="site.css?v=5bfd316a97" />
+<link rel="stylesheet" href="site.css?v=33e4be06ee" />
 <link rel="stylesheet" href="home-next.css?v=2b6fc030ec" />
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{
@@ -147,6 +147,7 @@
 </div>
 
 <section class="band cx-page on-dark pagehead pagehead--hero pagehead--tall thero">
+  <canvas data-look="Curtain" data-arm="home" data-themed data-change='{"ly":-0.8,"lsize":0.7,"lstretch":2.6,"lbase":0,"pgamma":1.8,"expo":0.9}' aria-hidden="true"></canvas>
   <div class="cx-bg" aria-hidden="true"></div>
   <div class="wrap thero__copy">
     <p class="nx-app" data-r aria-hidden="true"><span class="app-ic app-ic--l" aria-hidden="true"><svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4H27.33L40 23V44H8Z M14 28V32H34V28Z M14 36V40H27V36Z"/><path class="lit" d="M30.33 4H40V18.5Z"/></svg></span></p>
@@ -268,10 +269,6 @@
   </div>
 </section>
 
-<section class="band on-light nx-photo" aria-hidden="true">
-  <div class="wrap"><figure class="nx-photo__fig" data-r><img src="assets/photo/room-mirror-ball.jpg" alt="" loading="lazy" data-ascii="soft" /></figure></div>
-</section>
-
 <section class="band on-dark fr-sig" id="report">
   <div class="wrap">
     <div class="jhead">
@@ -366,9 +363,9 @@
 </section>
 
 <section class="band on-dark cta-photo cta-photo--page" id="demo">
-  <img class="cta-photo__photo" data-ascii="soft" src="assets/photo/room-hands-up.jpg" alt="" loading="lazy" />
   <div class="cta-photo__shade" aria-hidden="true"></div>
   <div class="wrap cta-photo__inner">
+    <canvas data-look="Sea" data-arm="home" data-change='{"ly":-0.55,"expo":0.95}' aria-hidden="true"></canvas><i class="light-shade" aria-hidden="true"></i>
     <h2 class="cta-photo__title" data-r="wipe">Start with an audit.</h2>
     <p class="lede" data-r style="--rd:1">It looks at how your business runs, then shows you its Monday report.</p>
     <a class="btn btn--primary btn--lg" href="discovery" data-r style="--rd:2">Book an audit <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -444,7 +441,8 @@
   </div>
 </footer>
 
-<script src="ascii.js?v=aa3255aca8" defer></script>
+<script src="design-system/lab-engine.js?v=e2e0d6fe8d" defer></script>
+<script src="light-site.js?v=1cad46913c" defer></script>
 <script src="site.js?v=d217c62915" defer></script>
 <script src="home-next.js?v=c6e7326b70" defer></script>
 </body>
