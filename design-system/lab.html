@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Light | Capacity</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..700&family=Mona+Sans:wdth,wght@125,600..700&family=Geist+Mono:wght@400;500&display=swap" />
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: #070707; color: #ededed; font: 400 13px/1.3 'Rethink Sans', system-ui, sans-serif; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; display: grid; grid-template-columns: minmax(0, 1fr) 348px; overflow: hidden; }
+button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #1b63f8; outline-offset: 2px; }
+
+.stage { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.well { position: relative; min-height: 0; display: grid; place-items: center; padding: 28px; }
+.frame { position: relative; container-type: size; border-radius: 6px; overflow: hidden; background: #000; box-shadow: 0 30px 90px rgba(0, 0, 0, .55); }
+.frame canvas { display: block; width: 100%; height: 100%; }
+.frame svg { position: absolute; pointer-events: none; fill: #fff; }
+.frame svg[data-at="centre"] { left: 50%; top: 50%; width: 30cqmin; translate: -50% -50%; }
+.frame svg[data-at="corner"] { left: 6cqmin; top: 6cqmin; width: 10cqmin; min-width: 20px; }
+.frame.is-drop::after { content: ""; position: absolute; inset: 0; border: 2px solid #1b63f8; border-radius: 6px; }
+.fail { max-width: 300px; text-align: center; color: #9a9a9a; }
+
+.looks { display: flex; gap: 8px; padding: 0 28px 22px; overflow-x: auto; scrollbar-width: none; }
+.looks::-webkit-scrollbar { display: none; }
+.looks button { flex: none; width: 52px; height: 65px; padding: 0; border: 0; border-radius: 5px; overflow: hidden; background: #141414; position: relative; }
+.looks button canvas { display: block; width: 100%; height: 100%; }
+.looks button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; border-radius: 5px; box-shadow: inset 0 0 0 2px #fff; }
+
+.panel { display: flex; flex-direction: column; min-height: 0; background: #0e0e0e; border-left: 1px solid #1c1c1c; }
+.top { display: flex; align-items: center; gap: 12px; padding: 16px 18px 14px; }
+.top a { display: block; color: #fff; }
+.top a svg { display: block; width: 24px; fill: currentColor; }
+.top h1 { margin: 0; font: 700 15px/1 'Mona Sans', sans-serif; font-stretch: 125%; letter-spacing: -.012em; text-transform: uppercase; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 18px 16px; border-bottom: 1px solid #1c1c1c; }
+.btn { height: 32px; padding: 0 10px; border: 0; border-radius: 7px; background: #1b1b1b; color: #ededed; font-weight: 500; white-space: nowrap; }
+.btn:hover { background: #242424; }
+.btn--go { grid-column: span 2; height: 36px; background: #1b63f8; color: #fff; font-weight: 600; }
+.btn--go:hover { background: #3b79f9; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2a2a2a transparent; padding-bottom: 24px; }
+.group { border-bottom: 1px solid #1c1c1c; }
+.group > h2 { margin: 0; }
+.group > h2 button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 13px 18px; border: 0; background: none; text-align: left; font: 600 13px/1 'Mona Sans', sans-serif; font-stretch: 125%; letter-spacing: -.02em; }
+.group > h2 button::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid #7d7d7d; border-bottom: 1.5px solid #7d7d7d; rotate: 45deg; translate: 0 -2px; transition: rotate .2s; }
+.group > h2 button[aria-expanded="false"]::after { rotate: -45deg; translate: 0 0; }
+.body { padding: 0 18px 14px; display: grid; gap: 2px; }
+.body[hidden] { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.chip { height: 26px; padding: 0 10px; border: 0; border-radius: 13px; background: #1b1b1b; color: #b5b5b5; font-size: 12px; text-transform: capitalize; }
+.chip:hover { color: #fff; }
+.chip[aria-pressed="true"] { background: #ededed; color: #0a0a0a; font-weight: 600; }
+.row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 44px; align-items: center; gap: 8px; height: 26px; }
+.row[hidden] { display: none; }
+.row > span { color: #a8a8a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row output { font: 400 11px/1 'Geist Mono', monospace; letter-spacing: 0; color: #9a9a9a; text-align: right; }
+.row input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 16px; margin: 0; background: none; cursor: ew-resize; }
+.row input[type="range"]::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, #ededed var(--p, 0%), #2c2c2c var(--p, 0%)); }
+.row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -4.5px; border-radius: 50%; background: #fff; border: 0; }
+.row input[type="range"]::-moz-range-track { height: 2px; border-radius: 2px; background: #2c2c2c; }
+.row input[type="range"]::-moz-range-progress { height: 2px; border-radius: 2px; background: #ededed; }
+.row input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 0; }
+.field { width: 100%; margin-bottom: 8px; padding: 8px 10px; border: 1px solid #262626; border-radius: 7px; background: #141414; resize: none; text-transform: uppercase; }
+.field::placeholder { color: #9a9a9a; text-transform: none; }
+.pals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 10px; }
+.pals button { height: 18px; padding: 0; border: 0; border-radius: 4px; }
+.pals button[aria-pressed="true"] { box-shadow: 0 0 0 2px #0e0e0e, 0 0 0 3.5px #fff; }
+.stops { display: flex; align-items: center; gap: 5px; margin-bottom: 10px; }
+.stops input[type="color"] { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; padding: 0; border: 1px solid #2a2a2a; border-radius: 6px; background: none; cursor: pointer; }
+.stops input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.stops input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 5px; }
+.stops input[type="color"]::-moz-color-swatch { border: 0; border-radius: 5px; }
+.mini { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: #1b1b1b; color: #b5b5b5; font-size: 15px; line-height: 1; }
+.mini:hover { color: #fff; }
+.mini--w { width: auto; padding: 0 9px; font-size: 12px; margin-left: auto; }
+.size { display: flex; align-items: center; gap: 6px; margin: 2px 0 8px; }
+.size input { width: 72px; height: 28px; padding: 0 8px; border: 1px solid #262626; border-radius: 7px; background: #141414; font: 400 12px 'Geist Mono', monospace; letter-spacing: 0; }
+.size span { color: #9a9a9a; }
+.sub { margin: 8px 0 6px; color: #a8a8a8; }
+
+@media (max-width: 860px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46vh minmax(0, 1fr); }
+  .well { padding: 14px 14px 10px; }
+  .looks { padding: 0 14px 10px; }
+  .looks button { width: 40px; height: 50px; }
+  .panel { border-left: 0; border-top: 1px solid #1c1c1c; }
+  .top { padding: 12px 16px 10px; }
+  .acts, .body, .group > h2 button { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<main class="stage" id="stage">
+  <div class="well" id="well">
+    <div class="frame" id="frame"><canvas id="c" aria-label="Light preview"></canvas></div>
+    <p class="fail" id="fail" hidden>This browser cannot draw the light. Try Chrome or Safari.</p>
+  </div>
+  <div class="looks" id="looks" aria-label="Looks"></div>
+</main>
+
+<aside class="panel">
+  <div class="top">
+    <a href="../design-system" aria-label="Design system"><svg viewBox="287.74 487.51 1424.53 1024.99" aria-hidden="true"><path d="M287.74,1196.66h470.67l-212.19,315.84h313.72l140.15-208.88,140.33,208.88h313.72l-212.19-315.84h470.32l-171.07-254h-298.7l149.08-222.18-157.13-232.97-234.35,348.92-234.35-348.92-157.13,232.97,149.26,222.18h-298.89l-171.25,254Z"/></svg></a>
+    <h1>Light</h1>
+  </div>
+  <div class="acts">
+    <button class="btn btn--go" id="shuffle" type="button">Shuffle</button>
+    <button class="btn" id="save" type="button">Save image</button>
+    <button class="btn" id="rec" type="button">Record loop</button>
+    <button class="btn" id="link" type="button">Copy link</button>
+    <button class="btn" id="undo" type="button" disabled>Undo</button>
+  </div>
+  <div class="scroll" id="groups"></div>
+</aside>
+
+<script src="lab-engine.js?v=e2e0d6fe8d"></script>
+<script src="lab.js?v=cd61927972"></script>
+</body>
+</html>

@@ -118,65 +118,102 @@ The mark has six arms and Capacity has six parts.
 
 ## The light
 
-One light, made by Capacity's own generator in `tools/brand/light`. The palette
-is night `#03040c`, navy `#081648`, deep blue `#0512e8`, Capacity Blue
-`#1b63f8`, a little violet `#6f52f0`, ice `#aad7ff` and white, always with
-grain.
+Capacity is not recognised by one pattern, one palette or one rule. It is
+recognised by how it handles light. Every image is a light read through
+something: the light is the night (a room, a crowd, a number, a word) and the
+glass is the technology that reads it. That is the mission in one picture:
+technology that shapes the experience.
 
-- Nine looks: flow (liquid gradient), flute (the same field through reeded
-  glass), steps (contours from the mark), matrix (a glyph grid, motion only),
-  crop (the mark's geometry huge), stair (stepped perspective), fan (blades from
-  a corner), bars (columns in a V) and zoom (a push through the mark). Echo and
-  nest are retired.
-- Mix the looks. Do not lean on the straight vertical flutes, and never make two
-  pieces in a row from the same look. The profile picture is the flow look so
-  posts do not look like it.
-- White type sits over a dark patch, or the light is dimmed behind it (the `cap`
-  setting, about 0.72).
-- Fan and bars loop. Fan eases through 10 to 14 seconds: the band slows and
-  quickens and each blade drifts. It must never move at an even speed. Edges are
-  straight and clean, gradients smooth.
-- On the site the close behind "Start with an audit" carries the fan loop
-  (`light.js`, a canvas with `data-light="fan"`).
-- The mark as a window onto a real night stays: the shot in black and white, the
-  light multiplied over it (`.markwin` on the brand page).
-- The tile or ASCII mark may only appear moving, never as a still.
-- The logo construction drawing (nine lines) is for the brand breakdown only. It
-  is never artwork on a product or mockup.
+What stays the same, whatever the look:
 
-## ASCII
+- **It comes out of the dark.** Black is the room. The light sits in it; it does
+  not fill the frame edge to edge.
+- **It is read through something.** Reeded glass, a fan of blades, a lens, big
+  pixels, halftone dots, a prism. A flat gradient with nothing in front of it is
+  any tech company.
+- **It is soft the way real light is.** Bloom, falloff and film grain. Edges of
+  glass are crisp; the light inside them is smooth.
+- **It is never the same twice.** Make a new one for each piece. Two pieces in a
+  row from the same look is the thing to avoid.
+- **Blue is home, not a cage.** Capacity Blue leads on anything that speaks for
+  Capacity alone. The light can take the colour of the night it is for: ember,
+  violet, an event's own colour.
+- **It moves slowly and never at an even speed.** Loops of 9 to 18 seconds that
+  ease in and out.
 
-The room read as characters: Geist Mono glyphs (` .:-=+*#%@`) in one blue, from
-navy `#163080` through Capacity Blue to pale `#d6e4ff`, on night.
+Where the forms come from, so new ones stay in the family: the lighting rig of
+a club or festival (beams in haze, the prism in a moving head, the fresnel lens
+of a stage lantern, the LED wall), the reeded glass of a bar back, the liquid
+light shows of the 1960s, long exposure photographs of a dance floor, and the
+stepped, colour through slats work of kinetic and op artists.
 
-- Two sources: a slow field, or a real photo of a room or crowd. The site code
-  is `div[data-ascii]` in `site.js`; `tools/brand/ascii` renders stills and
-  loops from the same code.
-- On a screen it always moves: a crowd fills in from the floor up, then
-  breathes.
-- It sits behind a heading or a result, never behind body copy.
-- The mark in ASCII is shown moving only, never as a still. A still of the field
-  or a crowd is fine in print.
-- Matrix, in the light generator, is the same idea drawn as a glyph grid.
+Making it:
+
+- The creator is at `/design-system/lab` (`design-system/lab.html`, engine in
+  `design-system/lab-engine.js`). Pick a light (flow, orbs, rings, beams, bands,
+  ribbon, petals, the mark, words, a photo) and a glass (none, reeds, fan,
+  rings, grid, liquid, prism), then change any variable. Shuffle draws a new
+  look. Copy link saves the whole state in the address.
+- The named looks (Petals, Reed, Hourglass, Fan, Terraces, Columns, Liquid,
+  Curtain, Ribbon, Echo, Mosaic, Halftone, Wall, Brick, Behind glass, Word,
+  Prism, Flare, Sea) are starting points, not a fixed set.
+- People appear as shadows behind glass (the photo light through frosted reeds),
+  which keeps faces out of focus by design.
+- Words and the mark can be the light. The mark is never bent or melted: only
+  gentle glass goes in front of it.
+- White type over the light sits on its dark side.
+- Renders without the page: `tools/brand/light/lab-render.mjs` and
+  `lab-looks.mjs`.
+- The older generator (`tools/brand/light/light.html`, with `light.js` on the
+  site's close) still runs the films and the home page close. New work uses the
+  creator.
+- The mark as a window onto a real night stays (`.markwin` on the brand page).
+- The logo construction drawing is for the brand breakdown only.
 
 ## Intelligence
 
-Capacity Intelligence is a character: the mark with eyes
-(`design-system/character.html`, engine in `design-system/character.js`).
+Capacity Intelligence is a character: the mark with two eyes, made of light
+(the mark light with eyes in the creator; looks Asleep, Learning and Ready).
 
-- Asleep during setup, reading while it learns the business, then ready.
-- Always flat and two dimensional, never a 3D render. Limbs never stretch and it
-  moves little.
+- Asleep behind frosted glass during setup, half resolved from large pixels
+  while it learns the business, clear and bright when it is ready.
+- It holds still. The light around it moves; the character never swings, bends
+  or melts.
+- In the product, at small sizes, it is the flat version
+  (`design-system/character.html`, engine in `design-system/character.js`):
+  always two dimensional, limbs never stretch, it moves little.
+
+## Cut
+
+ASCII was cut from the brand on 2026-11-30: it did not sit with the light and
+the isometric drawings. Big pixels, dots and LED cells in the creator's grid
+glass do that job inside the same light. The site still uses ASCII until its
+art style is brought in line.
+
+## Video
+
+Any film or animated piece (HyperFrames, Remotion) takes its backgrounds from
+the light engine, never from a stock gradient.
+
+- Load `design-system/lab-engine.js` in the composition, make
+  `new CapacityLight.Engine(canvas)`, call `setState(CapacityLight.fill(look))`
+  and `resize(w, h)` once, then `render(phase)` every frame with phase running
+  0 to 1 over the loop. It is frame exact, so it renders the same every time.
+- A state can be a named look from `CapacityLight.LOOKS`, or the code after `#`
+  in a creator link passed through `CapacityLight.decode`.
+- Or render a loop to a file: `node tools/brand/light/lab-render.mjs video
+  <look or state> out.mp4 1080 1920 12`.
+- The mark and words hold still in every piece. Only the light moves.
 
 ## Touchpoints
 
 Shown on `design-system/touchpoints.html`, made in `tools/brand/social`.
 
-- **Profile picture:** the white mark on the flow look, over a dark patch. Never
+- **Profile picture:** the white mark on the dark, the light at its edge. Never
   a white background.
 - **Highlight covers:** flat colour with a white sign.
-- **Banners:** LinkedIn company 1128 x 191 on fan, LinkedIn personal 1584 x 396
-  on bars.
+- **Banners:** LinkedIn company 1128 x 191, LinkedIn personal 1584 x 396, each
+  made in the creator.
 - **Posts:** mix photos, paper posts with ink capitals and a blue button, dark
   product cards, figures and the light. Post lines are short. Social pages match
   the website.
@@ -299,8 +336,7 @@ Graphics are pieces of the real product, cropped tight.
 | Product graphics | `node export.mjs frag-tier board-solutions` |
 | App icons for the scanner | `cd tools/export && node scanner-icons.mjs` |
 | Logos, group chat icons, banners | `cd tools/export && node brand-kit.mjs [filter]` |
-| A still or loop of the light | `cd tools/brand/light && node render.mjs still\|video <look> <out> [w] [h]` |
-| ASCII still or loop | `cd tools/brand/ascii && node render.mjs still\|video <field\|crowd\|beams\|mark> <out>` |
+| A still or loop of the light | The creator at `/design-system/lab`, or `cd tools/brand/light && node lab-render.mjs still\|video <look or state> <out> [w] [h]` |
 | A film | `cd tools/brand/light && node film.mjs <name> out/films/<name>.mp4` |
 | Social, email, WhatsApp, print pieces | `cd tools/brand/social && node render.mjs [view]` |
 | The web copy of this file | `python3 tools/brand/publish.py` |
@@ -333,9 +369,6 @@ Every image and film shown on the brand pages:
 - https://www.getcapacity.co/assets/brand/arm-marketing.jpg
 - https://www.getcapacity.co/assets/brand/arm-ops.jpg
 - https://www.getcapacity.co/assets/brand/arm-sales.jpg
-- https://www.getcapacity.co/assets/brand/ascii-beams.jpg
-- https://www.getcapacity.co/assets/brand/ascii-crowd.jpg
-- https://www.getcapacity.co/assets/brand/ascii-field.jpg
 - https://www.getcapacity.co/assets/brand/banner-linkedin-company.jpg
 - https://www.getcapacity.co/assets/brand/banner-linkedin-personal.jpg
 - https://www.getcapacity.co/assets/brand/card-back.jpg
@@ -351,9 +384,6 @@ Every image and film shown on the brand pages:
 - https://www.getcapacity.co/assets/brand/email-ios.jpg
 - https://www.getcapacity.co/assets/brand/email-report.jpg
 - https://www.getcapacity.co/assets/brand/email-signature.jpg
-- https://www.getcapacity.co/assets/brand/films/ascii-field.mp4
-- https://www.getcapacity.co/assets/brand/films/ascii-mark.jpg
-- https://www.getcapacity.co/assets/brand/films/ascii-mark.mp4
 - https://www.getcapacity.co/assets/brand/films/ident-bars.jpg
 - https://www.getcapacity.co/assets/brand/films/ident-bars.mp4
 - https://www.getcapacity.co/assets/brand/films/ident-data.jpg
@@ -395,12 +425,32 @@ Every image and film shown on the brand pages:
 - https://www.getcapacity.co/assets/brand/iso-sol-ticketing.jpg
 - https://www.getcapacity.co/assets/brand/iso-sol-till.jpg
 - https://www.getcapacity.co/assets/brand/iso-sol-whatsapp.jpg
-- https://www.getcapacity.co/assets/brand/look-crop.jpg
-- https://www.getcapacity.co/assets/brand/look-flow.jpg
-- https://www.getcapacity.co/assets/brand/look-flute.jpg
-- https://www.getcapacity.co/assets/brand/look-matrix.jpg
-- https://www.getcapacity.co/assets/brand/look-stair.jpg
-- https://www.getcapacity.co/assets/brand/look-steps.jpg
+- https://www.getcapacity.co/assets/brand/light/behind-glass.jpg
+- https://www.getcapacity.co/assets/brand/light/brick.jpg
+- https://www.getcapacity.co/assets/brand/light/columns.jpg
+- https://www.getcapacity.co/assets/brand/light/curtain.jpg
+- https://www.getcapacity.co/assets/brand/light/echo.jpg
+- https://www.getcapacity.co/assets/brand/light/fan.jpg
+- https://www.getcapacity.co/assets/brand/light/fan.mp4
+- https://www.getcapacity.co/assets/brand/light/flare.jpg
+- https://www.getcapacity.co/assets/brand/light/halftone.jpg
+- https://www.getcapacity.co/assets/brand/light/hourglass.jpg
+- https://www.getcapacity.co/assets/brand/light/hourglass.mp4
+- https://www.getcapacity.co/assets/brand/light/intel-asleep.jpg
+- https://www.getcapacity.co/assets/brand/light/intel-learning.jpg
+- https://www.getcapacity.co/assets/brand/light/intel-ready.jpg
+- https://www.getcapacity.co/assets/brand/light/liquid.jpg
+- https://www.getcapacity.co/assets/brand/light/mosaic.jpg
+- https://www.getcapacity.co/assets/brand/light/petals.jpg
+- https://www.getcapacity.co/assets/brand/light/petals.mp4
+- https://www.getcapacity.co/assets/brand/light/prism.jpg
+- https://www.getcapacity.co/assets/brand/light/reed.jpg
+- https://www.getcapacity.co/assets/brand/light/ribbon.jpg
+- https://www.getcapacity.co/assets/brand/light/sea.jpg
+- https://www.getcapacity.co/assets/brand/light/terraces.jpg
+- https://www.getcapacity.co/assets/brand/light/terraces.mp4
+- https://www.getcapacity.co/assets/brand/light/wall.jpg
+- https://www.getcapacity.co/assets/brand/light/word.jpg
 - https://www.getcapacity.co/assets/brand/mascot-asleep.png
 - https://www.getcapacity.co/assets/brand/mascot-report.png
 - https://www.getcapacity.co/assets/brand/mascot-scroll.png
@@ -415,10 +465,6 @@ Every image and film shown on the brand pages:
 - https://www.getcapacity.co/assets/brand/page-instagram-post.jpg
 - https://www.getcapacity.co/assets/brand/page-instagram.jpg
 - https://www.getcapacity.co/assets/brand/page-linkedin.jpg
-- https://www.getcapacity.co/assets/brand/post-bars-data-post.jpg
-- https://www.getcapacity.co/assets/brand/post-bars-sales-post.jpg
-- https://www.getcapacity.co/assets/brand/post-fan-audit-post.jpg
-- https://www.getcapacity.co/assets/brand/post-fan-proof-post.jpg
 - https://www.getcapacity.co/assets/brand/post-light-product.jpg
 - https://www.getcapacity.co/assets/brand/post-light-run.jpg
 - https://www.getcapacity.co/assets/brand/post-light-stat.jpg
@@ -427,9 +473,8 @@ Every image and film shown on the brand pages:
 - https://www.getcapacity.co/assets/brand/post-photo-proof.jpg
 - https://www.getcapacity.co/assets/brand/post-photo-reed.jpg
 - https://www.getcapacity.co/assets/brand/profile.jpg
+- https://www.getcapacity.co/assets/brand/stand-model.jpg
 - https://www.getcapacity.co/assets/brand/stand-photo.jpg
-- https://www.getcapacity.co/assets/brand/story-bars.jpg
-- https://www.getcapacity.co/assets/brand/story-fan.jpg
 - https://www.getcapacity.co/assets/brand/team-headshots.jpg
 - https://www.getcapacity.co/assets/brand/team-pass-a.jpg
 - https://www.getcapacity.co/assets/brand/team-pass-b.jpg

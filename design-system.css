@@ -507,3 +507,5 @@ img.eng { filter: brightness(0) drop-shadow(0 .07cqw 0 rgba(255, 255, 255, .34))
   .v2-grid, .v2-grid--4, .v2-grid--5, .v2-grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .bk-rules a, .bk-cover__p a { color: inherit; }
+.v2-tile--45 { aspect-ratio: 4 / 5; }
+.v2-tile > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
