@@ -164,9 +164,9 @@ Making it:
 - White type over the light sits on its dark side.
 - Renders without the page: `tools/brand/light/lab-render.mjs` and
   `lab-looks.mjs`.
-- The older generator (`tools/brand/light/light.html`, with `light.js` on the
-  site's close) still runs the films and the home page close. New work uses the
-  creator.
+- The films (`film.html`, `film.mjs`) take their backgrounds from this engine:
+  each names a look and what to change in it. The older generator
+  (`light.html`, with `light.js`) now only runs the home page close.
 - The mark as a window onto a real night stays (`.markwin` on the brand page).
 - The logo construction drawing is for the brand breakdown only.
 
